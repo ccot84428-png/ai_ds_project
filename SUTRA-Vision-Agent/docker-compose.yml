@@ -1,0 +1,228 @@
+version: '3.9'
+
+services:
+  # ============================================================
+  # MONGODB - Primary Database
+  # ============================================================
+  mongodb:
+    image: mongo:7.0
+    container_name: sutra-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: sutra_admin
+      MONGO_INITDB_ROOT_PASSWORD: sutra_secure_password_123
+      MONGO_INITDB_DATABASE: sutra-vision-agent
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+    networks:
+      - sutra-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok'
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================================
+  # POSTGRESQL - Secondary Database
+  # ============================================================
+  postgresql:
+    image: postgres:16
+    container_name: sutra-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: sutra_user
+      POSTGRES_PASSWORD: sutra_secure_password_123
+      POSTGRES_DB: sutra_vision_db
+      POSTGRES_INITDB_ARGS: "-c shared_preload_libraries=pgvector"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - sutra-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sutra_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================================
+  # REDIS - Caching & Session Store
+  # ============================================================
+  redis:
+    image: redis:7-alpine
+    container_name: sutra-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    networks:
+      - sutra-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================================
+  # NODE.JS EXPRESS BACKEND
+  # ============================================================
+  backend:
+    build:
+      context: ./backend/node-server
+      dockerfile: Dockerfile
+    container_name: sutra-backend
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      MONGODB_URI: mongodb://sutra_admin:sutra_secure_password_123@mongodb:27017/sutra-vision-agent
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: your-super-secret-jwt-key-change-in-production
+      LLM_PROVIDER: ollama
+      OLLAMA_BASE_URL: http://ollama:11434
+      PYTHON_SERVICE_URL: http://python-service:5000
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+    volumes:
+      - ./backend/node-server:/app
+      - /app/node_modules
+    networks:
+      - sutra-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ============================================================
+  # PYTHON FASTAPI SERVICE (ML & Vision)
+  # ============================================================
+  python-service:
+    build:
+      context: ./backend/python-service
+      dockerfile: Dockerfile
+    container_name: sutra-python-service
+    ports:
+      - "5000:5000"
+    environment:
+      PYTHONUNBUFFERED: 1
+      CV_MODEL: yolov8
+      LLM_PROVIDER: ollama
+      OLLAMA_BASE_URL: http://ollama:11434
+      REDIS_URL: redis://redis:6379
+      MONGODB_URI: mongodb://sutra_admin:sutra_secure_password_123@mongodb:27017/sutra-vision-agent
+    depends_on:
+      - redis
+      - mongodb
+      - ollama
+    volumes:
+      - ./backend/python-service:/app
+      - ./backend/ml-models:/models
+      - python_cache:/app/.cache
+    networks:
+      - sutra-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ============================================================
+  # OLLAMA - Local LLM Service
+  # ============================================================
+  ollama:
+    image: ollama/ollama:latest
+    container_name: sutra-ollama
+    ports:
+      - "11434:11434"
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+    volumes:
+      - ollama_data:/root/.ollama
+      - ./backend/ml-models/ollama:/models
+    networks:
+      - sutra-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    command: serve
+
+  # ============================================================
+  # REACT FRONTEND
+  # ============================================================
+  frontend:
+    build:
+      context: ./frontend/react-app
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=http://localhost:3000/api
+        - VITE_WS_URL=ws://localhost:3001
+    container_name: sutra-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+      - python-service
+    volumes:
+      - ./frontend/react-app:/app
+      - /app/node_modules
+    networks:
+      - sutra-network
+    environment:
+      - VITE_API_URL=http://localhost:3000/api
+      - VITE_WS_URL=ws://localhost:3001
+
+  # ============================================================
+  # NGINX - Reverse Proxy
+  # ============================================================
+  nginx:
+    image: nginx:alpine
+    container_name: sutra-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - backend
+      - frontend
+      - python-service
+    networks:
+      - sutra-network
+
+# ============================================================
+# NETWORKS
+# ============================================================
+networks:
+  sutra-network:
+    driver: bridge
+
+# ============================================================
+# VOLUMES
+# ============================================================
+volumes:
+  mongodb_data:
+    driver: local
+  mongodb_config:
+    driver: local
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  ollama_data:
+    driver: local
+  python_cache:
+    driver: local

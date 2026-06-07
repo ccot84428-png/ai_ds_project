@@ -1,0 +1,100 @@
+{
+  "mirror_providers": {
+    "aliyun": {
+      "name": "Aliyun Mirrors (China)",
+      "base_url": "https://mirrors.aliyun.com",
+      "region": "asia",
+      "reliability": "high",
+      "speed": "fast",
+      "latency_ms": 50
+    },
+    "tsinghua": {
+      "name": "Tsinghua University (China)",
+      "base_url": "https://mirrors.tuna.tsinghua.edu.cn",
+      "region": "asia",
+      "reliability": "high",
+      "speed": "very_fast",
+      "latency_ms": 30
+    },
+    "taobao": {
+      "name": "Taobao NPM Mirror (China)",
+      "base_url": "https://registry.npmmirror.com",
+      "region": "asia",
+      "reliability": "high",
+      "speed": "very_fast",
+      "latency_ms": 35,
+      "package_type": "npm"
+    },
+    "github": {
+      "name": "GitHub Releases (Global)",
+      "base_url": "https://github.com",
+      "region": "global",
+      "reliability": "very_high",
+      "speed": "variable",
+      "latency_ms": 100
+    },
+    "official": {
+      "name": "Official Sources",
+      "region": "global",
+      "reliability": "very_high",
+      "speed": "variable",
+      "latency_ms": 150
+    },
+    "aws": {
+      "name": "AWS CloudFront CDN",
+      "base_url": "https://aws.amazon.com",
+      "region": "global",
+      "reliability": "very_high",
+      "speed": "fast",
+      "latency_ms": 60
+    },
+    "azure": {
+      "name": "Azure CDN",
+      "base_url": "https://azure.microsoft.com",
+      "region": "global",
+      "reliability": "very_high",
+      "speed": "fast",
+      "latency_ms": 70
+    }
+  },
+  "regional_routing": {
+    "asia": {
+      "preferred_mirrors": ["tsinghua", "aliyun", "taobao"],
+      "fallback_mirrors": ["aws", "github", "official"],
+      "description": "एशिया में सेवा के लिए optimized routing"
+    },
+    "europe": {
+      "preferred_mirrors": ["aws", "azure"],
+      "fallback_mirrors": ["github", "official"],
+      "description": "यूरोप में fast download के लिए"
+    },
+    "americas": {
+      "preferred_mirrors": ["aws", "official"],
+      "fallback_mirrors": ["azure", "github"],
+      "description": "उत्तरी और दक्षिणी अमेरिका के लिए"
+    },
+    "global": {
+      "preferred_mirrors": ["aws", "github"],
+      "fallback_mirrors": ["azure", "official"],
+      "description": "सभी regions के लिए global availability"
+    }
+  },
+  "python_mirrors": {
+    "official": "https://www.python.org/ftp/python/",
+    "aliyun": "https://mirrors.aliyun.com/python/",
+    "tsinghua": "https://mirrors.tuna.tsinghua.edu.cn/python/",
+    "fastgit": "https://raw.fastgit.org/python/cpython/master/"
+  },
+  "npm_mirrors": {
+    "official": "https://registry.npmjs.org/",
+    "taobao": "https://registry.npmmirror.com/",
+    "aliyun": "https://npm.aliyun.com/",
+    "tsinghua": "https://mirrors.tuna.tsinghua.edu.cn/npm/"
+  },
+  "mirror_status": {
+    "last_updated": "2024-01-15T10:30:00Z",
+    "check_interval_minutes": 30,
+    "uptime_percentage": 99.99,
+    "average_response_time_ms": 75
+  }
+}

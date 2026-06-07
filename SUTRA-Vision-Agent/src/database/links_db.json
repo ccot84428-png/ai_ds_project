@@ -1,0 +1,230 @@
+{
+  "python": {
+    "versions": {
+      "3.13.0": {
+        "windows_x64": {
+          "official": "https://www.python.org/ftp/python/3.13.0/python-3.13.0-amd64.exe",
+          "mirror1": "https://mirrors.aliyun.com/python/3.13.0/python-3.13.0-amd64.exe",
+          "mirror2": "https://mirrors.tuna.tsinghua.edu.cn/python/3.13.0/python-3.13.0-amd64.exe",
+          "size": "26.5 MB",
+          "checksum": {
+            "type": "sha256",
+            "value": "placeholder_sha256"
+          },
+          "installer_type": "exe"
+        },
+        "windows_x86": {
+          "official": "https://www.python.org/ftp/python/3.13.0/python-3.13.0.exe",
+          "mirror1": "https://mirrors.aliyun.com/python/3.13.0/python-3.13.0.exe",
+          "size": "24.8 MB",
+          "installer_type": "exe"
+        },
+        "macos_arm64": {
+          "official": "https://www.python.org/ftp/python/3.13.0/python-3.13.0-macos11.pkg",
+          "mirror1": "https://mirrors.aliyun.com/python/3.13.0/python-3.13.0-macos11.pkg",
+          "size": "27.3 MB",
+          "installer_type": "pkg"
+        },
+        "macos_x64": {
+          "official": "https://www.python.org/ftp/python/3.13.0/python-3.13.0-macosx10.9.x86_64.pkg",
+          "mirror1": "https://mirrors.aliyun.com/python/3.13.0/python-3.13.0-macosx10.9.x86_64.pkg",
+          "size": "27.1 MB",
+          "installer_type": "pkg"
+        },
+        "linux_x64": {
+          "official": "https://www.python.org/ftp/python/3.13.0/Python-3.13.0.tar.xz",
+          "mirror1": "https://mirrors.aliyun.com/python/3.13.0/Python-3.13.0.tar.xz",
+          "size": "19.2 MB",
+          "installer_type": "source"
+        }
+      },
+      "3.12.0": {
+        "windows_x64": {
+          "official": "https://www.python.org/ftp/python/3.12.0/python-3.12.0-amd64.exe",
+          "mirror1": "https://mirrors.aliyun.com/python/3.12.0/python-3.12.0-amd64.exe",
+          "size": "25.4 MB",
+          "checksum": {
+            "type": "sha256",
+            "value": "placeholder_sha256"
+          },
+          "installer_type": "exe"
+        },
+        "windows_x86": {
+          "official": "https://www.python.org/ftp/python/3.12.0/python-3.12.0.exe",
+          "size": "23.7 MB",
+          "installer_type": "exe"
+        },
+        "macos_arm64": {
+          "official": "https://www.python.org/ftp/python/3.12.0/python-3.12.0-macos11.pkg",
+          "size": "26.5 MB",
+          "installer_type": "pkg"
+        },
+        "linux_x64": {
+          "official": "https://www.python.org/ftp/python/3.12.0/Python-3.12.0.tar.xz",
+          "size": "18.9 MB",
+          "installer_type": "source"
+        }
+      },
+      "3.11.0": {
+        "windows_x64": {
+          "official": "https://www.python.org/ftp/python/3.11.0/python-3.11.0-amd64.exe",
+          "size": "25.1 MB",
+          "installer_type": "exe"
+        }
+      },
+      "3.10.0": {
+        "windows_x64": {
+          "official": "https://www.python.org/ftp/python/3.10.0/python-3.10.0-amd64.exe",
+          "size": "24.8 MB",
+          "installer_type": "exe"
+        }
+      }
+    },
+    "latest_stable": "3.13.0",
+    "latest_lts": "3.12.0",
+    "recommended": "3.12.0",
+    "installation_notes": "Windows में 'Add Python to PATH' checkbox को select करना जरूरी है",
+    "requirements": {
+      "min_version": "3.10.0",
+      "description": "SUTRA Vision Agent को कम से कम Python 3.10 की जरूरत है"
+    }
+  },
+  "node": {
+    "versions": {
+      "20.10.0": {
+        "windows_x64": {
+          "official": "https://nodejs.org/dist/v20.10.0/node-v20.10.0-win-x64.msi",
+          "mirror1": "https://npm.taobao.org/mirrors/node/v20.10.0/node-v20.10.0-win-x64.msi",
+          "size": "50.3 MB",
+          "installer_type": "msi"
+        },
+        "macos_arm64": {
+          "official": "https://nodejs.org/dist/v20.10.0/node-v20.10.0-darwin-arm64.tar.gz",
+          "size": "48.7 MB",
+          "installer_type": "tar"
+        },
+        "linux_x64": {
+          "official": "https://nodejs.org/dist/v20.10.0/node-v20.10.0-linux-x64.tar.xz",
+          "size": "45.2 MB",
+          "installer_type": "tar"
+        }
+      },
+      "18.18.0": {
+        "windows_x64": {
+          "official": "https://nodejs.org/dist/v18.18.0/node-v18.18.0-win-x64.msi",
+          "size": "49.1 MB",
+          "installer_type": "msi"
+        }
+      }
+    },
+    "latest_stable": "20.10.0",
+    "latest_lts": "20.10.0",
+    "recommended": "20.10.0",
+    "installation_notes": "npm automatically install हो जाता है"
+  },
+  "git": {
+    "versions": {
+      "2.42.0": {
+        "windows_x64": {
+          "official": "https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.1/Git-2.42.0-64-bit.exe",
+          "mirror1": "https://mirrors.aliyun.com/git-for-windows/Git-2.42.0-64-bit.exe",
+          "size": "55.3 MB",
+          "installer_type": "exe"
+        },
+        "macos_arm64": {
+          "official": "https://github.com/git-for-windows/git/releases/download/v2.42.0.windows.1/git-2.42.0-intel-universal-installer.dmg",
+          "size": "152.2 MB",
+          "installer_type": "dmg"
+        },
+        "linux_x64": {
+          "official": "https://github.com/git/git/archive/v2.42.0.tar.gz",
+          "size": "7.8 MB",
+          "installer_type": "source"
+        }
+      }
+    },
+    "latest_stable": "2.42.0",
+    "recommended": "2.42.0",
+    "installation_notes": "Git को PATH में add करना सुनिश्चित करें"
+  },
+  "docker": {
+    "versions": {
+      "24.0.0": {
+        "windows_x64": {
+          "official": "https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe",
+          "size": "600.0 MB",
+          "installer_type": "exe",
+          "notes": "Windows में WSL2 की जरूरत है"
+        },
+        "macos_arm64": {
+          "official": "https://desktop.docker.com/mac/main/arm64/Docker.dmg",
+          "size": "580.0 MB",
+          "installer_type": "dmg"
+        },
+        "linux_x64": {
+          "official": "https://docs.docker.com/engine/install/",
+          "size": "varies",
+          "installer_type": "script",
+          "notes": "Script से install करें: curl -fsSL https://get.docker.com | sh"
+        }
+      }
+    },
+    "latest_stable": "24.0.0",
+    "recommended": "24.0.0",
+    "installation_notes": "Docker Desktop install करें (Community Edition)"
+  },
+  "vscode": {
+    "versions": {
+      "1.85.0": {
+        "windows_x64": {
+          "official": "https://code.visualstudio.com/sha/download?build=stable&os=win32-x64-user",
+          "portable": "https://code.visualstudio.com/sha/download?build=stable&os=win32-x64-archive",
+          "size": "220.0 MB",
+          "installer_type": "exe"
+        },
+        "macos_arm64": {
+          "official": "https://code.visualstudio.com/sha/download?build=stable&os=darwin-arm64",
+          "size": "195.0 MB",
+          "installer_type": "dmg"
+        },
+        "linux_x64": {
+          "official": "https://code.visualstudio.com/sha/download?build=stable&os=linux-x64",
+          "size": "190.0 MB",
+          "installer_type": "deb"
+        }
+      }
+    },
+    "latest_stable": "1.85.0",
+    "recommended": "1.85.0",
+    "installation_notes": "Portable version Windows में run करना बेहतर है"
+  },
+  "anaconda": {
+    "versions": {
+      "2023.09": {
+        "windows_x64": {
+          "official": "https://repo.anaconda.com/archive/Anaconda3-2023.09-Windows-x86_64.exe",
+          "size": "750.0 MB",
+          "installer_type": "exe"
+        }
+      }
+    },
+    "latest_stable": "2023.09",
+    "recommended": "2023.09",
+    "installation_notes": "Data science projects के लिए अच्छा विकल्प"
+  },
+  "cuda": {
+    "versions": {
+      "12.3": {
+        "windows_x64": {
+          "official": "https://developer.nvidia.com/compute/cuda/12.3.0/local_installers/cuda_12.3.0_546.01_windows.exe",
+          "size": "2600.0 MB",
+          "installer_type": "exe",
+          "notes": "GPU acceleration के लिए NVIDIA डिवाइस की जरूरत है"
+        }
+      }
+    },
+    "latest_stable": "12.3",
+    "recommended": "12.3",
+    "installation_notes": "GPU support के लिए NVIDIA डिवाइस और ड्राइवर जरूरी है"
+  }
+}

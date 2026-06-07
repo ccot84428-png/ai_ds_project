@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUTRA Vision Agent - Smart Setup System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">🚀 SUTRA Vision Agent</h1>
+                <p class="subtitle">Smart Download & Setup System</p>
+            </div>
+            <div class="header-actions">
+                <button id="systemBtn" class="btn btn-secondary">System Info</button>
+                <button id="themeBtn" class="btn btn-tertiary">🌙</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navigation Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+                <button class="tab-btn" data-tab="tools">Tools</button>
+                <button class="tab-btn" data-tab="download">Download</button>
+                <button class="tab-btn" data-tab="setup">Setup</button>
+                <button class="tab-btn" data-tab="status">Status</button>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div class="tab-content active" id="dashboard">
+                <section class="section">
+                    <h2>Welcome to SUTRA Setup</h2>
+                    <p class="description">Complete smart setup system for development tools</p>
+                    
+                    <div class="quick-actions">
+                        <button class="action-btn primary" onclick="goToTab('setup')">
+                            <span class="icon">⚙️</span>
+                            Express Setup
+                        </button>
+                        <button class="action-btn secondary" onclick="goToTab('tools')">
+                            <span class="icon">📦</span>
+                            Browse Tools
+                        </button>
+                        <button class="action-btn tertiary" onclick="detectSystem()">
+                            <span class="icon">🔍</span>
+                            Detect System
+                        </button>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3>System Status</h3>
+                    <div id="systemStatus" class="system-status">
+                        <p>Click "Detect System" button above to scan your system</p>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3>Latest Updates</h3>
+                    <div class="news-feed">
+                        <div class="news-item">
+                            <h4>✨ New Features</h4>
+                            <p>Smart mirror selection for faster downloads</p>
+                        </div>
+                        <div class="news-item">
+                            <h4>🐛 Bug Fixes</h4>
+                            <p>Improved Windows installation verification</p>
+                        </div>
+                        <div class="news-item">
+                            <h4>📚 Documentation</h4>
+                            <p>Complete setup guides available</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Tools Tab -->
+            <div class="tab-content" id="tools">
+                <section class="section">
+                    <h2>Available Tools</h2>
+                    <div class="search-bar">
+                        <input type="text" id="toolSearch" placeholder="Search tools...">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <div id="toolsList" class="tools-grid">
+                        <div class="loading">Loading tools...</div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Download Tab -->
+            <div class="tab-content" id="download">
+                <section class="section">
+                    <h2>Download Manager</h2>
+                    
+                    <div class="download-selector">
+                        <div class="form-group">
+                            <label>Select Tool</label>
+                            <select id="downloadTool" onchange="updateDownloadVersions()">
+                                <option value="">-- Select Tool --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Version</label>
+                            <select id="downloadVersion">
+                                <option value="">Latest</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="startDownload()">
+                            ⬇️ Start Download
+                        </button>
+                    </div>
+
+                    <div id="downloadProgress" class="download-progress hidden">
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                        <p id="downloadStatus">Starting download...</p>
+                    </div>
+
+                    <div id="downloadHistory" class="download-history">
+                        <h3>Recent Downloads</h3>
+                        <div id="historyList" class="history-list">
+                            <p>No downloads yet</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Setup Tab -->
+            <div class="tab-content" id="setup">
+                <section class="section">
+                    <h2>Setup Configuration</h2>
+                    
+                    <div class="setup-options">
+                        <div class="option-card" onclick="selectSetup('general')">
+                            <h3>General Setup</h3>
+                            <p>Python, Node.js, Git</p>
+                            <span class="recommended">Recommended</span>
+                        </div>
+                        <div class="option-card" onclick="selectSetup('web_dev')">
+                            <h3>Web Development</h3>
+                            <p>Node.js, Git, Docker, VS Code</p>
+                        </div>
+                        <div class="option-card" onclick="selectSetup('data_science')">
+                            <h3>Data Science</h3>
+                            <p>Python, Anaconda, Jupyter</p>
+                        </div>
+                        <div class="option-card" onclick="selectSetup('ml')">
+                            <h3>Machine Learning</h3>
+                            <p>Python, CUDA, TensorFlow</p>
+                        </div>
+                    </div>
+
+                    <div id="selectedSetup" class="selected-setup hidden">
+                        <h3>Selected Tools</h3>
+                        <div id="setupToolsList" class="setup-tools-list"></div>
+                        <button class="btn btn-primary btn-large" onclick="startSetup()">
+                            🚀 Start Setup
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Status Tab -->
+            <div class="tab-content" id="status">
+                <section class="section">
+                    <h2>Installation Status</h2>
+                    <button class="btn btn-primary" onclick="checkStatus()">
+                        🔄 Check Installation Status
+                    </button>
+                    <div id="statusList" class="status-list">
+                        <p>Click button above to check installed tools</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Modal for System Info -->
+        <div id="systemModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('systemModal')">&times;</span>
+                <h2>System Information</h2>
+                <div id="systemDetails" class="system-details">
+                    Loading...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

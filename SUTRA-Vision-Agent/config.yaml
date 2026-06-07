@@ -1,0 +1,46 @@
+app:
+  name: "SUTRA Vision Agent"
+  version: "1.0.0"
+  description: "Smart Download & Setup System for Development Tools"
+  author: "SUTRA Vision Team"
+  
+download:
+  default_path: "~/Downloads/SUTRA"
+  max_concurrent: 3
+  timeout: 300
+  retry_attempts: 3
+  chunk_size: 8192
+  
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: true
+  cors_origins:
+    - "*"
+  
+links:
+  check_alive: true
+  fallback_to_mirror: true
+  cache_duration: 3600
+  max_retries: 3
+  
+database:
+  links_file: "src/database/links_db.json"
+  versions_file: "src/database/versions_db.json"
+  mirrors_file: "src/database/mirrors_db.json"
+  
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/sutra_vision.log"
+  
+installation:
+  silent_mode: true
+  add_to_path: true
+  verify_after_install: true
+  
+system:
+  detect_architecture: true
+  detect_version: true
+  check_disk_space: true
+  min_disk_space_gb: 1
